@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لوحة إدارة المطعم | MENU DZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="vendor-wrapper">
+        <header class="vendor-header">
+            <div class="brand-details">
+                <div class="logo-holder">
+                    <i class="fa-solid fa-utensils gold-glow"></i>
+                </div>
+                <div>
+                    <h1 id="vendor-resto-name">...</h1>
+                    <p class="role-badge" id="vendor-badge"><i class="fa-solid fa-lock"></i> Espace Partenaire (Droits limités)</p>
+                </div>
+            </div>
+            
+            <div class="header-tools" style="display:flex; align-items:center; gap:15px;">
+                <select id="vendor-lang-switcher" class="lang-select">
+                    <option value="fr">Français 🇫🇷</option>
+                    <option value="ar">العربية 🇩🇿</option>
+                </select>
+                <a href="/login.html" class="logout-btn" id="vendor-exit" onclick="localStorage.clear();">Déconnexion</a>
+            </div>
+        </header>
+
+        <section class="vendor-stats">
+            <div class="v-card">
+                <div class="v-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                <div>
+                    <span id="v-stat-total">Total des plats au menu</span>
+                    <h2 id="stat-total-dishes">0</h2>
+                </div>
+            </div>
+            <div class="v-card">
+                <div class="v-icon" style="color: #10b981;"><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <span id="v-stat-active">Plats disponibles actuellement</span>
+                    <h2 id="stat-active-dishes" style="color: #10b981;">0</h2>
+                </div>
+            </div>
+            <div class="v-card">
+                <div class="v-icon" style="color: #f59e0b;"><i class="fa-solid fa-star"></i></div>
+                <div>
+                    <span id="v-stat-feedback">Avis des clients</span>
+                    <h2 id="stat-feedback-count" style="color: #f59e0b;">0</h2>
+                </div>
+            </div>
+            <div class="v-card">
+                <div class="v-icon" style="color: #c5a880;"><i class="fa-solid fa-star-half-stroke"></i></div>
+                <div>
+                    <span id="v-stat-avg">Note moyenne</span>
+                    <h2 id="stat-avg-rating" style="color: #c5a880;">0/5</h2>
+                </div>
+            </div>
+        </section>
+
+        <nav class="vendor-tabs" style="display:flex;gap:10px;margin:20px 0;flex-wrap:wrap;">
+            <button class="vendor-tab-btn active" data-tab="pdj" style="background:#1e293b;color:#fff;border:1px solid #1e293b;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s;">
+                <i class="fa-solid fa-fire-flame-curved"></i> <span id="tab-pdj">Plat du Jour</span>
+            </button>
+            <button class="vendor-tab-btn" data-tab="menu" style="background:#1e293b;color:#fff;border:1px solid #1e293b;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s;">
+                <i class="fa-solid fa-list"></i> <span id="tab-menu">Menu</span>
+            </button>
+            <button class="vendor-tab-btn" data-tab="feedback" style="background:#1e293b;color:#fff;border:1px solid #1e293b;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;transition:all 0.3s;">
+                <i class="fa-solid fa-comments"></i> <span id="tab-feedback">Avis</span>
+            </button>
+        </nav>
+
+        <section id="tab-content-pdj" class="vendor-tab-content">
+            <div class="vendor-main-card plat-du-jour-card" style="margin-bottom: 30px; border-color: #ef4444;">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(239, 68, 68, 0.2);">
+                    <div>
+                        <h3 style="color: #ef4444;" id="pdj-card-title"><i class="fa-solid fa-fire-flame-curved"></i> Gestion du Plat du Jour</h3>
+                        <p id="pdj-card-desc">Ce plat s'affiche en haut du menu dans un banner rouge accrocheur.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="pdj-available">
+                        <span class="slider" style="border-color: #ef4444;"></span>
+                    </label>
+                </div>
+                <form id="pdj-form" style="margin-top: 20px;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lbl-pdj-name">Nom du Plat du Jour (Arabic)</label>
+                            <input type="text" id="pdj-name" placeholder="مثال: برغر عائلي">
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-pdj-name-fr">Nom du Plat du Jour (French)</label>
+                            <input type="text" id="pdj-name-fr" placeholder="Ex: Burger familial">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lbl-pdj-price">Prix du Jour (DA)</label>
+                            <input type="number" id="pdj-price" placeholder="950">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lbl-pdj-image">Photo du plat du jour</label>
+                            <input type="file" id="pdj-image-upload" accept="image/*">
+                            <button type="button" id="btn-upload-pdj" class="master-btn" style="margin-top: 8px; width: auto;"><i class="fa-solid fa-upload"></i> <span id="btn-upload-pdj-text">رفع صورة</span></button>
+                            <p id="pdj-image-status" style="font-size: 12px; color: #94a3b8; margin-top: 5px;"></p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lbl-pdj-desc">Description (Arabic)</label>
+                            <textarea id="pdj-desc" rows="3" placeholder="وصف الطبق بالعربية..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-pdj-desc-fr">Description (French)</label>
+                            <textarea id="pdj-desc-fr" rows="3" placeholder="Description en français..."></textarea>
+                        </div>
+                    </div>
+                    <button type="button" id="save-pdj-btn" class="master-btn" style="background: #ef4444; color: white;"><i class="fa-solid fa-floppy-disk"></i> <span id="btn-text-pdj">Enregistrer le Plat du Jour</span></button>
+                </form>
+            </div>
+        </section>
+
+        <section id="tab-content-menu" class="vendor-tab-content" style="display:none;">
+            <main class="vendor-main-card">
+                <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+                    <div>
+                        <h3 id="v-ctrl-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Contrôle Rapide du Menu</h3>
+                        <p id="v-ctrl-desc">Modifiez le prix ou gérez la disponibilité instantanément.</p>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <select id="category-filter" style="background:#0d1527;color:#fff;border:1px solid #1e293b;padding:8px 12px;border-radius:8px;outline:none;">
+                            <option value="all" id="filter-all">Toutes les catégories</option>
+                        </select>
+                        <input type="text" id="search-dish" placeholder="Rechercher un plat..." style="background:#0d1527;color:#fff;border:1px solid #1e293b;padding:8px 12px;border-radius:8px;outline:none;">
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="premium-table">
+                        <thead>
+                            <tr>
+                                <th id="th-dish">Plat</th>
+                                <th id="th-category">Catégorie</th>
+                                <th id="th-price">Prix (DA)</th>
+                                <th id="th-status">Disponibilité</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendor-menu-tbody"></tbody>
+                    </table>
+                </div>
+            </main>
+        </section>
+
+        <section id="tab-content-feedback" class="vendor-tab-content" style="display:none;">
+            <div class="vendor-main-card" style="margin-top:30px;">
+                <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+                    <div>
+                        <h3 id="feedback-section-title"><i class="fa-solid fa-comments"></i> Avis des clients</h3>
+                        <p id="feedback-section-desc">Tous les avis récents de vos clients.</p>
+                    </div>
+                    <select id="feedback-filter" style="background:#0d1527;color:#fff;border:1px solid #1e293b;padding:8px 12px;border-radius:8px;outline:none;">
+                        <option value="all" id="filter-feedback-all">Tous les avis</option>
+                        <option value="5" id="filter-feedback-5">5 étoiles</option>
+                        <option value="4" id="filter-feedback-4">4 étoiles</option>
+                        <option value="3" id="filter-feedback-3">3 étoiles</option>
+                        <option value="2" id="filter-feedback-2">2 étoiles</option>
+                        <option value="1" id="filter-feedback-1">1 étoile</option>
+                    </select>
+                </div>
+                <div id="feedback-list" style="max-height:400px;overflow-y:auto;padding-right:10px;">
+                    <!-- Feedback will be rendered here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="vendor-toast" class="toast">✨ Mise à jour réussie!</div>
+
+    <style>
+        .lang-select { background: #0d1527; color: white; border: 1px solid #1e293b; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .dish-flex-cell { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #fff; }
+        .dish-img-mini { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid #1e293b; }
+        textarea { background: var(--bg-input, #111); border: 1px solid var(--border-color, #1e293b); border-radius: 8px; padding: 12px; color: #fff; font-size: 14px; outline: none; width: 100%; font-family: 'Cairo'; resize: none; }
+        textarea:focus { border-color: #ef4444; }
+        .premium-price-input { width: 85px; padding: 6px; text-align: center; font-weight: bold; }
+        .vendor-tab-btn.active { background: #c5a880 !important; border-color: #c5a880 !important; }
+        .vendor-tab-btn:hover { border-color: #c5a880; }
+        @media screen and (max-width: 600px) {
+            .form-row { display: flex; flex-direction: column; gap: 0; }
+            .premium-table th, .premium-table td { padding: 10px 6px; font-size: 13px; }
+            .vendor-tabs { justify-content: center; }
+        }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+</html>

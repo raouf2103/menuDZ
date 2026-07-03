@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu DZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { 
+            background: #0b0f19; 
+            color: #fff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #c5a880;
+        }
+        p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #c5a880;
+            color: #111827;
+        }
+        .btn-primary:hover { background: #b59870; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fa-solid fa-utensils"></i> Menu DZ</h1>
+        <p>Plateforme de menus numériques pour restaurants</p>
+        
+        <a href="/login.html" class="btn btn-primary">
+            <i class="fa-solid fa-right-to-bracket"></i> Connexion à l'interface d'administration
+        </a>
+    </div>
+
+    <script>
+        // تحقق من وجود جلسة لتوجيه المستخدم تلقائياً
+        const userRole = localStorage.getItem('userRole');
+        const userSlug = localStorage.getItem('userRestaurantSlug');
+        
+        if (userRole === 'admin') {
+            window.location.href = '/super-admin/index.html';
+        } else if (userRole === 'vendor' && userSlug) {
+            window.location.href = `/admin/index.html?resto=${userSlug}`;
+        }
+    </script>
+</body>
+</html>

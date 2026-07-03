@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu DZ | القائمة الرقمية الحصرية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@1&family=Marcellus&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cover" id="coverContainer">
+        <div id="coverImg" class="cover-bg"></div>
+    </div>
+    <div class="logo-wrapper" id="logoCircle">
+        <img id="logoImg" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=150&auto=format&fit=cover" alt="Restaurant Logo">
+    </div>
+
+    <div class="rest-info">
+        <div class="rest-name" id="restName">جاري التحميل...</div>
+        <div class="rest-slogan" id="restSlogan"></div>
+    </div>
+
+    <div class="lang-switch">
+        <button class="lang-btn" id="btn-ar">العربية</button>
+        <button class="lang-btn active" id="btn-fr">Français</button>
+    </div>
+
+    <div class="promo-banner" id="promoBanner" style="cursor: pointer;"></div>
+
+    <div class="categories" id="categorySlider"></div>
+
+    <div id="menuContainer"></div>
+
+    <div class="blurry-overlay" id="modal-dish-details">
+        <div class="glass-modal-card">
+            <button class="close-glass-btn" onclick="closeBlurryModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-hero-img-container">
+                <img id="modal-dish-img" src="" alt="Dish">
+                <div class="modal-price-tag" id="modal-dish-price">00 دج</div>
+            </div>
+            <div class="modal-info-body">
+                <h2 id="modal-dish-title" style="font-weight: 800; font-family: 'Amiri', serif; color: #c5a880; font-size: 22px;">...</h2>
+                <hr style="border-color: rgba(197, 168, 128, 0.15); margin: 15px 0;">
+                <p id="modal-dish-desc" style="color: #aaaaaa; line-height: 1.7; font-size: 13.5px; margin-bottom: 20px;"></p>
+                
+                <div class="extra-images-gallery" id="galleryWrapper">
+                    <div class="gallery-title" id="galleryTitle" style="color: #c5a880; font-size: 12px; margin-bottom: 8px; font-weight: 600;">📸 صور وزوايا أخرى للطلب:</div>
+                    <div class="gallery-flex" id="modal-dish-gallery">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-box">
+        <div class="feedback-title" id="feedbackTitle">⭐ شاركنا تقييمك لتجربتك الفاخرة</div>
+        <div class="stars" id="starRating">
+            <i class="fa-solid fa-star" data-value="1"></i>
+            <i class="fa-solid fa-star" data-value="2"></i>
+            <i class="fa-solid fa-star" data-value="3"></i>
+            <i class="fa-solid fa-star" data-value="4"></i>
+            <i class="fa-solid fa-star" data-value="5"></i>
+        </div>
+        <textarea class="feedback-text" id="feedbackText" rows="3" placeholder="اكتب انطباعك هنا..."></textarea>
+        <button class="submit-btn" id="submitFeedbackBtn">إرسال التقييم</button>
+        <div class="thank-you-msg" id="thankYouMsg">✅ يسعدنا جداً رأيك، شكراً لزيارتك وثقتك.</div>
+    </div>
+
+    <div class="footer">© 2026 Menu DZ · القائمة الرقمية الحصرية</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

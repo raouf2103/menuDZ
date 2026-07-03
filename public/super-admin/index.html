@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu DZ - Super Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="super-wrapper">
+        <header class="master-header">
+            <div class="master-logo">
+                <i class="fa-solid fa-crown gold-glow"></i>
+                <div>
+                    <h1 data-i18n="super_title">Plateforme MENU DZ</h1>
+                    <p data-i18n="super_subtitle">Panneau de Contrôle Absolu du Super Admin</p>
+                </div>
+            </div>
+            <div class="header-tools">
+                <select id="lang-switcher" class="lang-select">
+                    <option value="fr">Français 🇫🇷</option>
+                    <option value="ar">العربية 🇩🇿</option>
+                </select>
+                <a href="/login.html" class="logout-link" onclick="localStorage.clear();">
+                    <i class="fa-solid fa-power-off"></i>
+                    <span data-i18n="logout">Déconnexion</span>
+                </a>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card revenue">
+                <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="stat-info">
+                    <span data-i18n="stat_revenue">Revenu Mensuel Total</span>
+                    <h2 id="total-revenue">0 دج</h2>
+                </div>
+                <div class="stat-badge" data-i18n="stat_sync">Mis à jour auto</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-shop"></i></div>
+                <div class="stat-info">
+                    <span data-i18n="stat_restos">Restaurants Actifs</span>
+                    <h2 id="total-restaurants">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <span data-i18n="stat_vendors">Comptes & Gérants</span>
+                    <h2 id="total-vendors">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="stat-info">
+                    <span>Dernière Mise à Jour</span>
+                    <h2 id="last-updated">--</h2>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-workspace">
+            <div class="work-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span data-i18n="add_resto_title">Créer un Nouveau Restaurant</span>
+                </div>
+                <form id="master-add-form" class="card-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="lbl_resto_name">Nom du Restaurant</label>
+                            <input type="text" id="new-name" placeholder="Ex: Le Gourmet" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lbl_resto_slug">Lien Rapide (Slug)</label>
+                            <input type="text" id="new-slug" placeholder="le-gourmet" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="lbl_vendor_email">Email du Gérant</label>
+                            <input type="email" id="vendor-email" placeholder="gerant@legourmet.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lbl_vendor_pass">Mot de passe</label>
+                            <input type="text" id="vendor-password" placeholder="Mot de passe sécurisé" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="lbl_sub_fee">Frais d'abonnement (DA)</label>
+                            <input type="number" id="subscription-fee" placeholder="5000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date d'expiration</label>
+                            <input type="date" id="subscription-expiry">
+                        </div>
+                    </div>
+                    <button type="submit" class="master-btn" id="create-resto-btn">
+                        <i class="fa-solid fa-magic"></i>
+                        <span data-i18n="btn_generate">Générer le Menu & Compte</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="work-card">
+                <div class="card-title">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-i18n="active_investments">Liste des Investissements Actifs</span>
+                    <button class="master-btn" id="refresh-btn" style="padding: 6px 12px; font-size: 14px;">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="restaurants-wrapper" id="master-restaurants-list">
+                    <div class="loading-state" id="resto-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Chargement des restaurants...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="master-modal" id="edit-modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="modal-title">Modifier le Restaurant</h2>
+                <button class="close-modal-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="tab-btn active" data-target="tab-info">
+                        <i class="fa-solid fa-user"></i>
+                        <span data-i18n="tab_account">Compte & Abonnement</span>
+                    </button>
+                    <button class="tab-btn" data-target="tab-media">
+                        <i class="fa-solid fa-image"></i>
+                        <span data-i18n="tab_media">Identité & Photos</span>
+                    </button>
+                    <button class="tab-btn" data-target="tab-menu">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span data-i18n="tab_menu">Gestion du Menu</span>
+                    </button>
+                    <button class="tab-btn" data-target="tab-qr">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span data-i18n="tab_qr">Code QR</span>
+                    </button>
+                </div>
+
+                <div class="tab-pane active" id="tab-info">
+                    <div class="form-group">
+                        <label data-i18n="lbl_resto_name">Nom du Restaurant</label>
+                        <input type="text" id="edit-name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="lbl_vendor_email">Email du Gérant</label>
+                            <input type="email" id="edit-vendor-email">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lbl_vendor_pass">Mot de passe</label>
+                            <input type="text" id="edit-vendor-password">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="lbl_sub_fee">Frais d'abonnement (DA)</label>
+                            <input type="number" id="edit-fee">
+                        </div>
+                        <div class="form-group">
+                            <label>Date d'expiration</label>
+                            <input type="date" id="edit-expiry">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap;">
+                        <label>État du restaurant:</label>
+                        <button id="toggle-active-btn" class="master-btn" style="padding: 6px 12px; font-size:14px;">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Actif</span>
+                        </button>
+                    </div>
+                    <button id="save-info-btn" class="master-btn" data-i18n="btn_save_account">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Enregistrer le Compte
+                    </button>
+                </div>
+
+                <div class="tab-pane" id="tab-media">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-circle-dot"></i> Logo du Restaurant</label>
+                        <div class="media-preview" id="logo-preview" style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                            <img src="" id="preview-logo" style="width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid #c5a880;">
+                        </div>
+                        <input type="file" id="logo-file-input" accept="image/*" style="margin-bottom:10px;">
+                        <button type="button" id="btn-upload-logo" class="master-btn" style="width:auto;">
+                            <i class="fa-solid fa-upload"></i> Télécharger le Logo
+                        </button>
+                        <input type="text" id="edit-logo-url" placeholder="Ou entrez un URL" style="margin-top:10px;">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-image"></i> Couverture du Restaurant</label>
+                        <div class="media-preview" id="cover-preview" style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                            <img src="" id="preview-cover" style="width:100%; height:120px; object-fit:cover; border-radius:8px; border:2px solid #c5a880;">
+                        </div>
+                        <input type="file" id="cover-file-input" accept="image/*" style="margin-bottom:10px;">
+                        <button type="button" id="btn-upload-cover" class="master-btn" style="width:auto;">
+                            <i class="fa-solid fa-upload"></i> Télécharger la Couverture
+                        </button>
+                        <input type="text" id="edit-cover-url" placeholder="Ou entrez un URL" style="margin-top:10px;">
+                    </div>
+                    <button id="save-media-btn" class="master-btn" data-i18n="btn_save_media" style="background:#10b981; color:white;">
+                        <i class="fa-solid fa-check"></i> Enregistrer l'Identité Visuelle
+                    </button>
+                </div>
+
+                <div class="tab-pane" id="tab-menu">
+                    <div id="dish-form-section">
+                        <h3 id="dish-form-title">Ajouter un nouveau plat au menu</h3>
+                        <div class="form-row" style="margin-bottom:10px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Nom du plat (Arabe)</label>
+                                <input type="text" id="dish-name-ar" placeholder="اسم الطبق بالعربية">
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Nom du plat (Français)</label>
+                                <input type="text" id="dish-name-fr" placeholder="Nom du plat en français">
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:10px;">
+                            <div class="form-group" style="flex:1;">
+                                <label>Prix (DA)</label>
+                                <input type="number" id="dish-price" placeholder="500">
+                            </div>
+                            <div class="form-group" style="flex:1;">
+                                <label>Catégorie</label>
+                                <select id="dish-category" style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; padding:14px; color:#fff; font-size:14px; outline:none;">
+                                    <option value="cat1">Entrées</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px;">
+                            <label>Description (Arabe)</label>
+                            <textarea id="dish-desc-ar" rows="2" placeholder="وصف الطبق بالعربية" style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; padding:12px; color:#fff; font-size:14px; outline:none; width:100%; font-family:'Cairo'; resize:none;"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:10px;">
+                            <label>Description (Français)</label>
+                            <textarea id="dish-desc-fr" rows="2" placeholder="Description en français" style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:8px; padding:12px; color:#fff; font-size:14px; outline:none; width:100%; font-family:'Cairo'; resize:none;"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom:15px;">
+                            <label>Photo du plat</label>
+                            <div class="media-preview" id="dish-preview" style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                                <img src="" id="preview-dish" style="width:100px; height:75px; object-fit:cover; border-radius:8px; border:2px solid #c5a880;">
+                            </div>
+                            <input type="file" id="dish-image" accept="image/*">
+                            <button type="button" id="btn-upload-dish-image" class="master-btn" style="margin-top:8px; width:auto;">
+                                <i class="fa-solid fa-upload"></i> Télécharger la Photo
+                            </button>
+                            <p id="dish-image-status" style="font-size:12px; color:#94a3b8; margin-top:5px;"></p>
+                        </div>
+                        <div class="form-group" style="margin-bottom:15px; display:flex; align-items:center; gap:10px;">
+                            <input type="checkbox" id="dish-available" checked>
+                            <label for="dish-available" style="color:#fff;">Disponible</label>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button id="btn-save-dish" class="master-btn" style="background:#10b981; color:white;">
+                                <i class="fa-solid fa-save"></i> Enregistrer le Plat
+                            </button>
+                            <button id="btn-cancel-dish" class="master-btn" style="background:#6b7280; color:white; display:none;">
+                                <i class="fa-solid fa-xmark"></i> Annuler
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr style="border-color:#1f2937; margin:20px 0;">
+                    <h3 data-i18n="current_dishes">Plats Actuels du Menu</h3>
+                    <div class="menu-items-list" id="modal-menu-list">
+                        <div class="loading-state" style="padding:40px;">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Chargement du menu...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab-qr" style="text-align:center;">
+                    <p style="margin-bottom:20px; color:#94a3b8;" data-i18n="qr_hint">Ce code dirige le client directement vers le menu luxueux</p>
+                    <div class="qr-container" style="background:white; padding:30px; border-radius:12px; display:inline-block;">
+                        <img id="generated-qr-img" src="" alt="QR Code" style="width:250px; height:250px;">
+                    </div>
+                    <a id="download-qr-btn" target="_blank" class="master-btn" style="display:inline-flex; width:auto; margin-top:20px; padding:12px 30px;">
+                        <i class="fa-solid fa-download"></i>
+                        <span data-i18n="btn_print_qr">Télécharger le QR</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Mise à jour réussie !</div>
+
+    <style>
+        .header-tools { display:flex; align-items:center; gap:20px; }
+        .lang-select { background:#0d1527; color:white; border:1px solid #1e293b; padding:8px 12px; border-radius:8px; font-weight:bold; cursor:pointer; outline:none; }
+        .lang-select:focus { border-color:#c5a880; }
+        .dish-thumbnail { width:45px; height:45px; border-radius:6px; object-fit:cover; border:1px solid #1e293b; }
+        .loading-state { text-align:center; padding:40px; color:#94a3b8; }
+        .loading-state i { font-size:32px; margin-bottom:10px; display:block; }
+        .card-title { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+        .tab-btn { display:flex; align-items:center; gap:8px; }
+    </style>
+    <script src="app.js"></script>
+</body>
+</html>

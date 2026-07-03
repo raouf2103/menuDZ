@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+</head>
+<body>
+    <h1>Testing Endpoints</h1>
+    <h3>/restaurants:</h3>
+    <pre id="restos"></pre>
+    <h3>/users:</h3>
+    <pre id="users"></pre>
+
+    <script>
+        console.log('Testing endpoints...');
+        
+        async function test() {
+            try {
+                console.log('Fetching /restaurants...');
+                const resRestos = await fetch('/restaurants');
+                const restos = await resRestos.json();
+                console.log('/restaurants:', restos);
+                document.getElementById('restos').textContent = JSON.stringify(restos, null, 2);
+                
+                console.log('Fetching /users...');
+                const resUsers = await fetch('/users');
+                const users = await resUsers.json();
+                console.log('/users:', users);
+                document.getElementById('users').textContent = JSON.stringify(users, null, 2);
+            } catch (e) {
+                console.error(e);
+                document.body.innerHTML += '<p style="color: red; font-size: 20px;">Error: ' + e.message + '</p>';
+            }
+        }
+        test();
+    </script>
+</body>
+</html>

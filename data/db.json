@@ -1,0 +1,399 @@
+{
+  "feedbacks": [
+    {
+      "id": "1782005367625",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "",
+      "createdAt": "2026-06-21T01:29:27.625Z"
+    },
+    {
+      "id": "1782005437527",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "gg",
+      "createdAt": "2026-06-21T01:30:37.527Z"
+    },
+    {
+      "id": "1782005508484",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "good",
+      "createdAt": "2026-06-21T01:31:48.484Z"
+    },
+    {
+      "id": "1782005820844",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "",
+      "createdAt": "2026-06-21T01:37:00.844Z"
+    },
+    {
+      "id": "1782005824381",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "",
+      "createdAt": "2026-06-21T01:37:04.381Z"
+    },
+    {
+      "id": "1782005845386",
+      "restaurantSlug": "el-gourmet",
+      "rating": 5,
+      "text": "",
+      "createdAt": "2026-06-21T01:37:25.386Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@menudz.com",
+      "password": "admin123",
+      "role": "admin",
+      "name": "المدير العام"
+    },
+    {
+      "id": "2",
+      "email": "vendor@gourmet.com",
+      "password": "vendor123",
+      "role": "vendor",
+      "name": "صاحب مطعم الذواقة",
+      "restaurantSlug": "el-gourmet"
+    },
+    {
+      "id": "3",
+      "email": "vendor@bistro.com",
+      "password": "vendor123",
+      "role": "vendor",
+      "name": "صاحب مطعم البيسترو",
+      "restaurantSlug": "le-bistro"
+    },
+    {
+      "id": "4",
+      "email": "vendor@oriental.com",
+      "password": "vendor123",
+      "role": "vendor",
+      "name": "صاحب مطعم الشرقي",
+      "restaurantSlug": "oriental-palace"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "1",
+      "slug": "el-gourmet",
+      "name": "مطعم الذواقة",
+      "name_fr": "Restaurant El Gourmet",
+      "logo": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&h=200&fit=crop",
+      "cover": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=400&fit=crop",
+      "active": true,
+      "slogan": "حيث تلتقي الفخامة بالنكهة الأصيلة",
+      "slogan_fr": "Où la luxe rencontre la saveur authentique",
+      "promo": {
+        "active": true,
+        "text": "🔥 عرض محدود: وجبة برغر عائلية بـ 950 دج"
+      },
+      "subscription": {
+        "status": "active",
+        "monthly_fee": 50000,
+        "start_date": "2026-06-01",
+        "expiry_date": "2027-06-01"
+      },
+      "categories": [
+        {
+          "id": "cat1",
+          "name": "بيتزا",
+          "name_fr": "Pizza"
+        },
+        {
+          "id": "cat2",
+          "name": "برغر",
+          "name_fr": "Burger"
+        },
+        {
+          "id": "cat3",
+          "name": "مشروبات",
+          "name_fr": "Boissons"
+        }
+      ],
+      "menu": [
+        {
+          "id": "101",
+          "category_id": "cat1",
+          "name": "بيتزا مارجريتا",
+          "name_fr": "Pizza Margherita",
+          "description": "صلصة طماطم طازجة، جبن موزاريلا، ريحان أخضر",
+          "description_fr": "Sauce tomate fraîche, mozzarella, basilic frais",
+          "price": 750,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "102",
+          "category_id": "cat1",
+          "name": "بيتزا بالترافل",
+          "name_fr": "Pizza Truffée",
+          "description": "صلصة كريمية، جبن موزاريلا، شرائح ترافل أسود",
+          "description_fr": "Crème fraîche, mozzarella, truffe noire",
+          "price": 1800,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "201",
+          "category_id": "cat2",
+          "name": "برغر كلاسيك",
+          "name_fr": "Burger Classique",
+          "description": "لحم بقر 180غ، جبن شيدر، خس، طماطم، خيار مخلل",
+          "description_fr": "Boeuf 180g, cheddar, salade, tomate, cornichon",
+          "price": 650,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "202",
+          "category_id": "cat2",
+          "name": "برغر دبل",
+          "name_fr": "Double Burger",
+          "description": "لحم بقر مزدوج (360غ)، جبن شيدر مزدوج، صلصة خاصة",
+          "description_fr": "Double bœuf (360g), double cheddar, sauce spéciale",
+          "price": 1100,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1553979459-d2229ba7431b?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "301",
+          "category_id": "cat3",
+          "name": "عصير برتقال طازج",
+          "name_fr": "Jus d'orange frais",
+          "description": "عصير برتقال طبيعي 100% بدون إضافات",
+          "description_fr": "Jus d'orange 100% naturel sans additifs",
+          "price": 250,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1621506298145-63b635225041?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "302",
+          "category_id": "cat3",
+          "name": "كولا",
+          "name_fr": "Coca-Cola",
+          "description": "مشروب غازي كلاسيكي",
+          "description_fr": "Boisson gazeuse classique",
+          "price": 150,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&h=300&fit=crop"
+        }
+      ],
+      "plat_du_jour": {
+        "name": "دجاج سوتيه بالخضروات",
+        "name_fr": "Poulet Sauté aux Légumes",
+        "price": 1400,
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+        "description": "قطع دجاج طازجة مع خضروات موسمية وصلصة طماطم",
+        "description_fr": "Morceaux de poulet frais avec des légumes de saison et sauce tomate",
+        "available": true
+      }
+    },
+    {
+      "id": "2",
+      "slug": "le-bistro",
+      "name": "مطعم البيسترو",
+      "name_fr": "Le Bistro Français",
+      "logo": "https://images.unsplash.com/photo-1552566626-1758f6005e8?w=200&h=200&fit=crop",
+      "cover": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&h=400&fit=crop",
+      "active": true,
+      "slogan": "مذاق فرنسي أصيل",
+      "slogan_fr": "Saveur française authentique",
+      "promo": {
+        "active": true,
+        "text": "🍷 عرض خاص: طلب كريم بروليه بـ 350 دج"
+      },
+      "subscription": {
+        "status": "active",
+        "monthly_fee": 50000,
+        "start_date": "2026-06-10",
+        "expiry_date": "2026-12-10"
+      },
+      "categories": [
+        {
+          "id": "cat1",
+          "name": "حساء",
+          "name_fr": "Soupes"
+        },
+        {
+          "id": "cat2",
+          "name": "أطباق رئيسية",
+          "name_fr": "Plats principaux"
+        },
+        {
+          "id": "cat3",
+          "name": "حلويات",
+          "name_fr": "Desserts"
+        }
+      ],
+      "menu": [
+        {
+          "id": "101",
+          "category_id": "cat1",
+          "name": "حساء البصل الفرنسي",
+          "name_fr": "Soupe à l'oignon gratinée",
+          "description": "حساء بصل غني بالجبن الجرويير",
+          "description_fr": "Soupe à l'oignon gratinée au Gruyère",
+          "price": 450,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad10?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "201",
+          "category_id": "cat2",
+          "name": "كريم بروليه",
+          "name_fr": "Crème Brûlée",
+          "description": "حلوة كريمية مع سكر محروق",
+          "description_fr": "Crème à la vanille caramélisée",
+          "price": 350,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "202",
+          "category_id": "cat2",
+          "name": "مولفستان",
+          "name_fr": "Boeuf Bourguignon",
+          "description": "لحم بقر مطهو بنبيز",
+          "description_fr": "Boeuf braisé au vin rouge",
+          "price": 1800,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "301",
+          "category_id": "cat3",
+          "name": "تيراميسو",
+          "name_fr": "Tiramisu",
+          "description": "حلاوة إيطالية كلاسيكية",
+          "description_fr": "Dessert italien classique au café",
+          "price": 400,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop"
+        }
+      ],
+      "plat_du_jour": {
+        "name": "كوسي كرواسون",
+        "name_fr": "Croque Monsieur",
+        "price": 650,
+        "image": "https://images.unsplash.com/photo-1551782450-a296110f7f1c?w=400&h=300&fit=crop",
+        "description": "سندويتش جبن ولحم خنزير مطهو",
+        "description_fr": "Sandwich jambon-fromage gratiné",
+        "available": true
+      }
+    },
+    {
+      "id": "3",
+      "slug": "oriental-palace",
+      "name": "قصر المشرق",
+      "name_fr": "Palais Oriental",
+      "logo": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=200&h=200&fit=crop",
+      "cover": "https://images.unsplash.com/photo-1505253717531-99227560d805?w=1200&h=400&fit=crop",
+      "active": true,
+      "slogan": "أطباق شرقية أصيلة",
+      "slogan_fr": "Plats orientaux authentiques",
+      "promo": {
+        "active": true,
+        "text": "🍛 عرض خاص: طبق كبسة لحم بـ 1200 دج"
+      },
+      "subscription": {
+        "status": "active",
+        "monthly_fee": 50000,
+        "start_date": "2026-06-05",
+        "expiry_date": "2026-09-05"
+      },
+      "categories": [
+        {
+          "id": "cat1",
+          "name": "مقبلات",
+          "name_fr": "Entrées"
+        },
+        {
+          "id": "cat2",
+          "name": "أطباق رئيسية",
+          "name_fr": "Plats principaux"
+        },
+        {
+          "id": "cat3",
+          "name": "حلويات شرقية",
+          "name_fr": "Desserts orientaux"
+        }
+      ],
+      "menu": [
+        {
+          "id": "101",
+          "category_id": "cat1",
+          "name": "حمسات",
+          "name_fr": "Hummus",
+          "description": "حمس طازج مع صلصة طحينة",
+          "description_fr": "Pois chiches à la tahini",
+          "price": 300,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "102",
+          "category_id": "cat1",
+          "name": "تبول",
+          "name_fr": "Taboulé",
+          "description": "سلطة بولغور مع خضروات طازجة",
+          "description_fr": "Salade de boulgour aux légumes frais",
+          "price": 280,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1543013485472-78b514820009?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "201",
+          "category_id": "cat2",
+          "name": "مندي",
+          "name_fr": "Mandi",
+          "description": "أرز ولحم بصلصة يمنية",
+          "description_fr": "Riz et viande à la sauce yéménite",
+          "price": 1200,
+          "available": true,
+          "badge": "bestseller",
+          "image": "https://images.unsplash.com/photo-1603231412040-2204001109?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "202",
+          "category_id": "cat2",
+          "name": "كبسة",
+          "name_fr": "Kabsa",
+          "description": "أرز بلحملحمرا مع اللحم",
+          "description_fr": "Riz rouge à la viande",
+          "price": 1100,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1630367871368-190178403?w=400&h=300&fit=crop"
+        },
+        {
+          "id": "301",
+          "category_id": "cat3",
+          "name": "بقلاوة",
+          "name_fr": "Baklava",
+          "description": "حلاوة شرقية بالفستق",
+          "description_fr": "Dessert aux pistaches au miel",
+          "price": 350,
+          "available": true,
+          "image": "https://images.unsplash.com/photo-1534308983496-1901784001109?w=400&h=300&fit=crop"
+        }
+      ],
+      "plat_du_jour": {
+        "name": "مجبوس دجاج",
+        "name_fr": "Majbous au poulet",
+        "price": 1000,
+        "image": "https://images.unsplash.com/photo-1553697878861-99aa4a171e90?w=400&h=300&fit=crop",
+        "description": "أرز بدجاج مع الخضروات",
+        "description_fr": "Riz au poulet et légumes",
+        "available": true
+      }
+    }
+  ]
+}
