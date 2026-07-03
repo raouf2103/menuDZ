@@ -19,6 +19,7 @@ const uploadRoutes = require('./routes/upload');
 connectDB();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 // Ensure uploads directory exists for local fallback
